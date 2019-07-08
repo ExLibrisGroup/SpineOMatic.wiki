@@ -45,4 +45,3 @@ Unprintable Area: “0.00” for all settings
 Adjustment: should generally be “0.00”
 
 **If you do make changes to the Windows print driver while SpineOMatic is running, make sure to CLOSE and RESTART SpineOMatic to pick up the new settings.**
-## Using SpineOMatic
