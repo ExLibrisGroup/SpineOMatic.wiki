@@ -1,0 +1,6 @@
+SpineOMatic allows you to insert an element name without having to manually type it. Just scan an item and double click the relevant text area. For example, check the “Include other value” box (to make the text box active), and double click the text box. A list of all possible element names is displayed, and the text area changes color to indicate which box you’re changing.
+
+In this example, we want to include the library name on the label. The “Include other value” checkbox has been checked, and an item has been scanned. Double clicking the text box causes it to change color, and a list of all element names is displayed at the left. Scroll down to find the **<library_name>** field, double click it, and the element name is copied to the text box.
+## XML Error Checking
+If there’s a typo in an element name (such as “**<libxary_name>**”), SpineOMatic will alert you to the error by displaying **XML!**
+on the User Interface. Click this “**XML!**” symbol to see which element name caused the problem. The label will still be created, unless you check the “Stop on XML warnings” checkbox in the “Current XML” panel. In that case an error is displayed, and the label is not created.
