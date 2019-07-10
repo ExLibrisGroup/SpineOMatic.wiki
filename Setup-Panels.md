@@ -263,6 +263,93 @@ _Note that “Test parsing” works for call numbers only. To test the holdings 
 To allow more flexibility in the way holdings are parsed, a tilde (~) can ensure that leading or trailing spaces are included when SpineOMatic is determining where a break occurs. For example, in the (fictitious) holdings statement “Media: DVD”, you might want Media to appear on one line and DVD to appear on the following line. This is accomplished by typing the word “Media:” in the Holdings break list, and selecting a break “after character(s):”
 
 SpineOMatic breaks after the word “Media:,” but the space between “Media:” and “DVD” appears in front of “DVD.” By adding a tilde (“Media:~”), the space is considered part of the word “Media “, and “DVD” appears without a leading space:
+## Label Prefixes Panel
+The combination of **<library_name>** and **<library_location>** specify where a book is shelved. Items that are not shelved in the general stacks area may require a **Label Prefix** to appear above the spine label to indicate the collection name or shelving location.
 
+The **Label Prefix table** allows SpineOMatic to tell when an item in Alma requires additional text above the call number to identify the item as being shelved in **Reference, Media, Oversize** or other special location.
+
+A master table may be kept on your server to ensure that all workstations are using the same table. This is useful when changes need to be made, and all workstations need to obtain an up-to-date copy of the file. If you choose to do so, you can provide a URL to your own directory (such as "http://myserver.xxx.edu/somefolder") in the “**Use system file, URL:**” box below. When SpineOMatic starts, the server is contacted and the "**aboveLabel.txt**" file in that directory is downloaded to the workstation. You can also download the file at any time by clicking the “Download” button.
+
+Alternatively, you can use a **local file** that is kept and maintained on each PC that performs labeling. The local file is named “**myLabelText.txt**”. When you select the **Use local file** option an editor appears that allows you to add, change and delete entries into your local table. When creating an entry, the library name must be followed by a plus sign (+). The library location name must follow. _(The text found in the **<library_name>** and **<library_location>** elements must be spelled exactly as they appear in the Alma XML file.)_ The location must be followed by an equal sign (=), and then the label text that is to appear above the spine label follows. A **semicolon** in the label text will produce a line break in the label.
+
+For example, if a book was in the **O’Neill** library and shelved in
+the “**System’s Office Reference**” location, it would be necessary
+for the shelf label to display “**SYS REF**” above the call number.
+If this entry was in the **Label Prefix** table:
+
+**O’Neill+System’s Office Reference=SYS.;REF.**
+
+the shelf label created would appear like this:
+
+Note that the semicolon in **SYS;REF** produced a line break in the label.
+### Creating the Label Prefix Table
+_**When the “Use system file” option is selected, users cannot edit the table at their workstations. The editing buttons and input box are not displayed.**_
+
+* When building the table you can **create new entries** by typing them in the yellow input box. Make sure the values are separated by + and =. Click the Add button to add the new entry to the table. (The entries are always displayed in alphabetical order.)
+* To **change an existing entry**, double click the entry. It will be moved into the yellow input box, where you can make changes. Click the Change button to replace the original entry.
+* To **delete an entry**, double click the offending entry and click the Delete button.
+
+Be sure to click the **Save Changes** button when you’re done. This writes the updated **myLabelText.txt** file to your workstation.
+
+Once the “**myLabelText.txt**” file has been created, you can copy it to other SpineOMatic workstations. It must be placed in SpineOMatic’s installation directory (usually “C:\spine”).
+### Putting The Label Prefix File on a Server
+Instead of distributing the file to all users individually, once you have created your **myLabelText.txt** file you can place it in a Web directory. The advantage is that each time a user starts SpineOMatic the current file will be downloaded to their workstation automatically.
+
+**When the file is placed on the Web, it must be renamed to “aboveLabel.txt”.** The text box labeled “**Use system file, URL:**” must be filled in with a valid _http://_ address that points to the web directory containing the “**aboveLabel.txt**” file.
+## Current XML Panel
+The Current XML panel displays the Alma item XML file that was last downloaded. This is useful for debugging, or in determining which data elements are available for use in SpineOMatic.
+
+This panel also displays SpineOMatic’s settings. Immediately after startup, or whenever the Settings: “**Load**” button is clicked, the XML display changes to show the settings file. If a barcode number is retrieved from Alma, the display changes to the Alma item XML record.
+
+The panel above shows the current XML of an item retrieved from Alma using call number **39031028212702**. A spine label has been created, and the label prefix “SYS.;REF.” has been added to the label.
+### Copy to Clipboard
+The XML text visible in the panel can be copied to the Windows clipboard by clicking the “Copy XML to clipboard” link. After copying, you can go to any Windows text processing or E-Mail program and paste in the XML text by right-clicking and selecting “paste.” If you click the “Include settings” box, the text in the “settings.som” file will be appended to the XML text during the copy. These functions are handy for troubleshooting SpineOMatic problems that may be related to the incoming XML data or to settings issues.
+## Alma Access Panel
+To get the XML label file, a barcode number must be sent to Alma via the _Ex Libris Label Printing Web Service_. SpineOMatic provides two ways to contact this service: with a **Java desktop** application that is loaded and run on the individual workstation, or a **java servlet** installed on a server that all workstations can use. _Only the desktop application is included with SpineOMatic. Those wishing to use the java servlet method can contact me directly for the code._
+
+In the **Alma Access** panel, make sure the "**Use Desktop Java App**" option is selected. You must also fill in the **User Name** and **Password** of an account that is authorized in Alma to retrieve items from the Label Printing Web Service. You must create this account, if one does not already exist, and assign it the roles of “API Label Printing Read” and “API Resource Management Read.” Ex Libris provides the **Alma URL** and your **Institution Code**.
+
+These credentials will be used to contact the Ex Libris server and return an Alma item XML file for the requested barcode number. The XML file will be dropped into SpineOMatic’s installation folder, but it will be deleted immediately after it arrives.
+
+When you update SpineOMatic to a new version, any updates to the Java apps will be downloaded automatically.
+### Diagnosing Authentication or Connection Problems
+Java must be installed on each workstation, and SpineOMatic must be able to access it in order to retrieve the Alma files. Click the “Check for Java” button to ensure that Java is working on your computer.
+
+You should see a message confirming that Java is working, along with the java version that is currently installed on your computer.
+
+If SpineOMatic cannot find or access java, a message will appear indicating that there is a problem.
+### Web Credential Problems
+If the Web Service Credentials are not correct, no XML file will be returned from Alma, but the **Current XML** panel will display a detailed error message. SpineOMatic will also display some identifiable errors in the Output Box. These include:
+
+“**Can't connect to Alma -- Java: credentials unauthorized**.” This means that the User Name, Password, or Institution Code are incorrect. Correct the settings, and click “**Save**” to save the credentials.
+
+“**Can't connect to Alma -- Java: Check Alma URL.**” This means that the Ex Libris Alma URL is incorrect, or network access is not available. Correct the URL, if necessary, and click “Save” to save the URL
+## Reports Panel
+_These beta-version reports are very rudimentary, and serve primarily to put data collection functionality in place that will be expanded in a production release._
+
+The Reports panel allows you to run some basic activity reports for the labeling done on an individual workstation. SpineOMatic keeps an activity log in the installation directory (typically “C:\spine”) called “**activity_log.txt**,” which it uses to create the reports. It is recommended that you check “Require username” in the **Call Number Format** panel to ensure that individual users can be reflected in the detailed reports.
+
+In the sample report above, a date range has been specified and report by shelving location has been selected. The report has been sorted by count, with the highest number displaying first. Because the “Include scanned and printed” box has been checked, any label that was actually printed, or any barcode that was scanned but not printed are included in the report. To ignore barcodes that have merely been scanned, uncheck this box. The “Station” name, Library Systems, is part of the report header.
+
+In the report below, a detailed report by Date and Time has been selected. Only labels that were actually printed (not merely scanned) are included. The report has been filtered by the word “O’Neill,” so only records containing that word are included. **(This match is case-sensitive.)**
+
+To print reports, click the “Copy to clipboard” link, open any Windows program (such as Word, etc.), paste in the text, and print.
+
+The “**activity_log.txt**” file that contains all activity data is a tab delimited file that you can read into Excel, and create new reports, charges and graphs, etc.
+
+The tab delimited file contains the following information:
+
+Field# Value
+1 Date in yyyymmdd format
+2 Time in HHmmss format (24 hr. time)
+3 Station Name
+4 User ID
+5 Barcode number
+6 Parser in use – ExL = Ex Libris; SoM = SpineOMatic
+7 Call Number Type (from Alma XML) (space or 0 – 8), or dash(-) if error was returned
+8 Result: OK if Alma XML file was returned; otherwise “Bad barcode” or “Bad credentials”, depending on the reason nothing was returned
+9 Library Name
+10 Shelving location
+11 S if barcode was scanned only; P if spine label was printed
 
 
