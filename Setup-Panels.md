@@ -260,3 +260,9 @@ You can also break the holdings statement before or after any character or phras
 
 _Note that “Test parsing” works for call numbers only. To test the holdings parser, you will need to call up an actual item to see how the holdings statement will be parsed._
 
+To allow more flexibility in the way holdings are parsed, a tilde (~) can ensure that leading or trailing spaces are included when SpineOMatic is determining where a break occurs. For example, in the (fictitious) holdings statement “Media: DVD”, you might want Media to appear on one line and DVD to appear on the following line. This is accomplished by typing the word “Media:” in the Holdings break list, and selecting a break “after character(s):”
+
+SpineOMatic breaks after the word “Media:,” but the space between “Media:” and “DVD” appears in front of “DVD.” By adding a tilde (“Media:~”), the space is considered part of the word “Media “, and “DVD” appears without a leading space:
+
+
+
