@@ -43,3 +43,57 @@ Click “About” to view the copyright statement, contact information, and the 
 Clicking the “View License Agreement” button opens the text of the agreement in Notepad on your computer.
 ## Setup Panels
 Click a panel name (**Print Setup**, **Call Number Format**, **Label Prefixes**, **Current XML**, **Alma Access**, or **Reports**) to access the features of that panel.
+### Print Setup Panel
+This panel allows you to specify the type of printer, the font and font size, orientation, and margins to be used for printing labels.
+
+**Label Maximums**
+
+You can specify the maximum number of lines allowed per label, and the maximum number of characters allowed per line. If the typical 1” x 1.5” spine labels are being printed, only seven or eight lines will fit vertically on the label, and eight or nine characters will fit across (depending on the print font and size). Enter those values in the Lines/label and Chars/line boxes. If these values are exceeded when a label is rendered in the Output Box, a warning message will appear. The label can then be manually corrected, if necessary. When creating large custom labels, these values must be adjusted to accommodate the longer lines.
+
+**Printer Type**
+
+Select the printer type, either **Single label desktop**, **Batch print**, or **FTP Label Printer**.
+
+**Printer type: Single Label Desktop**
+
+This setting is generally used for dedicated thermal, ink jet or dot matrix label printers that are directly connected to the workstation.
+
+See the kinds of labels that are being printed.
+
+Click “…” to view and select any printer or font installed on the workstation.
+
+Specify the positions on the label where printing will start, in inches or centimeters.
+
+Select portrait or landscape orientation.
+
+Set maximum number of characters & lines allowed for the labels.
+
+Use a Windows batch file to process the label.
+
+The label format (from the Call Number Format panel) is shown on the Print Setup panel. In this example, the “Spine” label format is in effect. Other options include “Custom,” “Custom Flag Slips,” or “Pocket Labels.”
+
+Values for margins are in inches, and decimal fractions are permitted. In the example above, the top margin will be 1/10th of an inch below the physical top of the label, and the left margin will be indented 1/10th inch. The line spacing is set to separate each vertical line by 2/10th inch.
+
+**SpineOMatic assumes that the Windows print drivers for the various desktop printers have been configured via the Windows Control Panel to work with spine label stock, that label dimensions have been set, and so on. Windows printer defaults and print preferences settings are not set or changed by SpineOMatic.**
+
+**Note also that if Windows print driver settings are changed while SpineOMatic is running, you must close and restart SpineOMatic for it to pick up the new driver settings.**
+
+**Printer type: Batch Print**
+
+This option should be selected when a laser printer is being used to print a batch of spine labels on multi-label sheets. In this example the printer selected is a networked laser printer. The top and left margin settings apply to the overall printed page, and can be adjusted to offset the printed array of labels left or right and up or down so that the printing aligns correctly over the labels on the sheet. Line spacing applies to all labels.
+
+The "Rows" and "Columns" must be set to match the arrangement of the labels on the laser printer paper. In this example there are 8 vertical columns and 5 horizontal rows. Each label is 1.0 inches wide, with no horizontal gap (0.0) between them. The labels are 2.0 inches high, again with no vertical gap separating them.
+
+As spine labels are created they are stored in one of three batches. The batch number can be selected by clicking the up/down arrows until the number 1, 2 or 3 appears in the **Batch#** box. Any entries that are already in the selected batch appear in the display window, and the number of entries is shown alongside. (In the display window, a line of equal signs (=======) separates each label.)
+
+_Labels are printed with the margins, orientation, and other settings that are in effect at the time of printing, and not the settings that were in effect when the labels were added to the batch._
+
+Batches are not cleared when SpineOMatic closes, so batches can be accumulated over multiple scanning sessions. A batch can be cleared by selecting it and then clicking the “clear batch” button. If you verify the action, the batch will be erased.
+
+As each barcode number is scanned it is stored in the selected batch (if **Auto Add** has been selected), or it will be sent to the selected batch when the button (“**Add to batch #3**”) is clicked. The number shown on the button always matches the batch number that has been selected in the setup panel. To print the batch of labels, click the **Preview/Print** button. A preview of the print job will appear in a separate window:
+
+The preview can be displayed in single- or multi-page views, and magnified to verify proper alignment on the page. If adjustments need to be made to the spacing, rows or columns, click the **Close** button, change the settings, and Preview/Print again. **To print**, click the printer icon in the upper left corner of the Preview window.
+
+The “**Start printing on label sheet at:**” option allows you to print to a sheet of labels that has been partially used. Specify the row and column of the first available label and batch printing will begin at that label.
+
+
