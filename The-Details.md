@@ -96,4 +96,35 @@ The preview can be displayed in single- or multi-page views, and magnified to ve
 
 The “**Start printing on label sheet at:**” option allows you to print to a sheet of labels that has been partially used. Specify the row and column of the first available label and batch printing will begin at that label.
 
+**Printer type: FTP Label Printer**
+
+This method of printing is described in the Appendix at the end of this report. _It’s unlikely that this method would be widely used in other libraries, but it was required because our CAB industrial label printer model did not have a USB port and Windows print driver._
+
+**The “viados.bat” Option**
+
+Printing to legacy dot-matrix tractor-feed printers can sometimes be a challenge with Windows. To provide a possible solution, SpineOMatic can send the label text to a DOS-style batch file that you create. Batch commands can access LPT and COM ports or networked printers, create and store files, run VBScript programs, or anything else that can be done at the Window CMD> prompt. Use of this option will require expertise in creating batch files. See the Appendix for complete details.
+
+**Multi-label Printing**
+
+When printing multiple copies of a label to the Desktop printer, a counter shows how many labels have been sent to the print queue. You can click the “Stop Printing” button to prevent more labels from being sent to the queue. (Note that labels are sent to the queue much faster than they are physically printed.)
+
+When sending multiple labels via Batch or FTP printing, there is no option to stop. But when more than 5 copies are specified a warning box pops up to confirm that you want to proceed with printing.
+### Call Number Format Panel
+This panel allows you to select the type of label to be created, and the fields in the item XML file that will used to create it.
+
+**Label Type: Spine**
+
+Selecting the “Spine” option will create a book spine label. You may have SpineOMatic parse the call number, taken from the "**<call_number>**" element in the XML file, or you can select Ex Libris's parsing obtained from the "**<parsed_call_number>**" elements. You may also include **holdings information** on the label, taken from either the "**<issue_level_description>**", or from Ex Libris’ **<parsed_issue_level_description>**. Any other field from the Alma XML file can be included at the end of the spine label, such as **<copy_id>** or **<library_name>**.
+
+A few parsing examples are shown below:
+
+**QA76.73 .J38 H674 2006** **QE351 .E35 v.8:no.2(2012:Apr.)** **QD251 .R62 v. 4 pt. K**
+
+**Label type: Custom**
+
+Two different user-defined custom labels can be created and stored in SpineOMatic. One type appears when the “Flag slips” option is checked, and another type appears when it is unchecked. Custom labels may be constructed using any elements from the XML file (along with a special element called **<current_date>** that contains the current date).
+
+When the **Custom** label type is selected, no parsing is performed for the call number and holdings elements, unless you explicitly use formatting characters (see below). The data elements specified in the selection box are printed as they appear in the XML file. Each element is printed on a separate line.
+
+To create this label, Print type was set to Single Label Desktop, Chars/line was set to 40, and orientation was set to Landscape.
 
