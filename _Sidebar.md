@@ -7,3 +7,5 @@
 [SpineOMatic Features Overview](https://github.com/ExLibrisGroup/SpineOMatic/wiki/SpineOMatic-Features-Overview)
 
 [The Details](https://github.com/ExLibrisGroup/SpineOMatic/wiki/The-Details)
+
+[Setup Panels](https://github.com/ExLibrisGroup/SpineOMatic/wiki/Setup-Panels)
