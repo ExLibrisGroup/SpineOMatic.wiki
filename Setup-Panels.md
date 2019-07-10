@@ -180,5 +180,83 @@ Upper left corner of the first label, and set Orientation
 to Portrait. Use **Preview/Print** to verify the setup, and
 print the labels.
 
+**User-defined Pocket Labels**
 
+If the elements displayed by the standard OCLC formats do not suit your needs, you can create a user-defined pocket label that can include up to four elements from the item XML file, and space them however you like.
+
+In this example, a custom label has been selected that displays library name, call number, author and title. A single pocket label has been specified. Spacing is determined by the minimum and maximum number of lines that you specify for each element.
+
+The number of pocket labels can be **1** or **2**, set by clicking the up/down counter. The number of lines of text created by each element is controlled by the “**min**” and “**max**” values. Note that for any format that prints two pocket labels, you must specify the “Distance between top lines” so that the second label begins printing at the top of the second label on the form.
+
+**Minimums:** A minimum can be zero, meaning that no element will be printed if the element value is blank. If there had been no author in the **<author>** XML field shown above, the title would have printed directly under the call number. If the minimum is larger than the actual number of lines in the element, extra blank lines would be added to equal the minimum. A minimum of 1 means that one blank line will be displayed if the XML field is empty.
+
+**Maximums:** The maximum number of lines must not be zero, and it must be greater than or equal to the minimum for that element. In the example above, no matter how many lines of text are in the title element, no more than two lines will be printed.
+### Tweak and Test
+If you use SpineOMatic parsing, you can customize the parsing behavior for several different types of call numbers, including **LC**, **LC Children’s Literature and NLM**, **Dewey**, **SuDoc** and **Other**.
+
+Each XML file retrieved from Alma has a **<call_number_type>** element. This “type” is used to determine the parsing routine that will be used to create the spine label.
+
+You can specify the parsing routine that will handle each call number type. In the example above, the **LC/Child. Lit./NLM** routine will handle call number types **0** and **2**. Each parser allows you to enter one or more type codes in a comma-delimited list to specify which parser will handle the code(s).
+
+In addition, if the **<call_number_type>** in the XML record is blank, you can convert it to any single code from **0** through **8**. In the example above, blank codes will be converted to type **0**.
+
+Once you’ve specified the parser that will handle your call number type, you can “tweak” the parsing behavior by selecting the various options that produce a line break before or after certain parts of the call number.
+
+**Test Parsing**
+
+In the **Test Parsing** window, you can enter your own **call number** and **type**, or you can select one of several different types from a drop-down list. In the example above, an LC call number has been selected from the drop-down list. (The bracketed class types that follow the call numbers, such as “[LC]” or “[Dewey]”, are used in the dropdown examples only, and should not be typed if you enter your own call number.)
+
+When you enter a call number type, the option panel will change to match the type of call number you’ve specified. In this case, the **LC/LC Child. Lit/NLM** parser has been selected. Click the “**test**” button to see how the sample call number will be parsed. _As you click the panel’s radio buttons, the resulting spine label will change automatically. This makes is easy to see instantly how the various options change the parsing behavior._
+
+In the example above, a line break will occur before the numeric portion of the class number. There is no break before the decimal, but there is a break before the cutter. Each space in the cutter will cause a line break. _Note: In v. 6.11, a break “…after decimal” option has been added, and incorrect behavior of the “Break before decimal” option has been corrected._
+
+Call numbers may sometimes contain odd characters that may have once had meaning in legacy cataloging systems but which are no longer appropriate. In this example, an unusual character (a semicolon) appears in the cutter. When creating the spine label, we want the semicolon to produce a line break, and then we want to remove the semicolon character. Putting the semicolon in the yellow box, selecting one of the Break options, and checking the “Remove characters(s) from call number” box fixes the semicolon problem. Any number of characters or phrases can be entered in the box by pressing Enter after each one.
+
+**Dewey Parsing**
+
+Dewey decimal numbers can be formatted with the following options:
+
+Using the settings above, call number **658.9945 C245 2010/2** will be parsed as shown at the left. The class number breaks before the decimal. A line break occurs after the slash ( / ) because the slash character has been added to the “Other” break list, and the “break after character(s)” option has been selected. You can add or remove characters or phrases from this list to suit your needs.
+
+Call number **658.994 C245 2008 v. 4 pt. 2** will be parsed as shown at the right. Note that while “Break on spaces” in the cutter has been selected, the space inside the elements “**v. 4**” and “**pt. 2**” did not break. In general, spaces cause a break when they separate elements, while they are preserved if SpineOMatic thinks they are part of a single element.
+
+**Class Number Display Options**
+
+To accommodate the different ways in which libraries format Dewey spine labels, SpineOMatic provides some flexibility in breaking the class number and grouping the class digits.
+
+The **Digits per Line** option lets you to print long Dewey class numbers in fixed-length groups.
+
+In this example, the long class number 388.1446392 has been broken into 3-digit segments to improve readability on the spine label. Enter a number between 2 and 7 in the “digits per line grouping” box to group the class digits accordingly. Note that this grouping applies only to digits that follow the decimal point, and that the **Class:** _break after decimal_ option must be selected. To turn off the feature, uncheck the “digits per line grouping” checkbox.
+
+The **No break until after dec. digit** option does not break on the decimal point, but it does allow you to break the class number if the number of decimal digits exceeds a certain value.
+
+In example above, the “**No break**” option has been selected so that the call number will not break on the decimal point. But because the “**until after dec. digit**” option has been checked, the call number will break if there are more than (in this example) **4** decimal digits in the call number. The value entered can range from 2 through 7. Any remaining digits are printed on the next line.
+
+**SuDoc Parsing**
+
+This example demonstrates how a SuDoc number might be parsed for labels printed in Portrait mode, where horizontal space on the label is at a premium.
+
+In the example below, the settings are more suited to labels printed in Landscape orientation. The colon break has also been changed from “after” to “before,” placing the colon at the start of the second line, rather than at the end of the first.
+
+An “other” box allows you to break the call number before or after arbitrary characters or strings of characters, as well as having the option to remove those characters entirely.
+
+**Other Parsing Scheme**
+
+Other cataloging schemes unique to specific libraries and collections may be handled by the “Other” parsing routine. In this example, you have specified that an item returning a **<call_number_type>** of **4**, **7** or **8** in the XML record will use the Other parsing scheme. In the example below, a DVD collection has elements of the call number separated by spaces. Selecting the “Break on all” option for **Spaces** formats the spine label as shown below.
+
+You may break on other characters or words by placing them in the Other break list box.
+
+The control offered by this parsing routine is limited. If you have special requirements, let me know and I may be able to add functionality to accommodate your unique scheme.
+
+**Holdings Parser**
+
+The way the holdings statement in the **<issue_level_description>** field is parsed can also be changed. If you use Ex Libris’ parsed holdings field (**<parsed_issue_level_description>)**, the SpineOMatic Holdings parser will not be used **unless** the Ex Libris parsed holdings are not in the item’s XML. In that case, SpineOMatic will parse the **<issue_level_description>** field instead.
+
+The default parsing behavior is shown above, which breaks on open parentheses if the holdings statement is too long to fit on the label. It also breaks on a colon, which is hidden on the label unless the colon occurs inside the parentheses.
+
+The parser can also break on spaces between elements in the holdings statement. Some spaces are not “breakable.” In a holdings statement such as “**v. 104 no. 12014 Winter**”, the spaces between “**v.**” and “**104**”, and between “**no.**” and “**12014**” are not considered breakable, because they occur within elements. Spaces between “**v. 104**”, “**no. 12014**” and “**Winter**” are breakable. If the “**Break on spaces between elements**” box is checked, each of these elements appears on a separate line.
+
+You can also break the holdings statement before or after any character or phrase, and optionally remove elements from the holdings display by entering the characters or phrases, one per line, in the yellow text box.
+
+_Note that “Test parsing” works for call numbers only. To test the holdings parser, you will need to call up an actual item to see how the holdings statement will be parsed._
 
