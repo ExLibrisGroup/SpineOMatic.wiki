@@ -11,3 +11,5 @@
 [Setup Panels](https://github.com/ExLibrisGroup/SpineOMatic/wiki/Setup-Panels)
 
 [SpineOMatic Settings](https://github.com/ExLibrisGroup/SpineOMatic/wiki/SpineOMatic-Settings)
+
+[Appendix](https://github.com/ExLibrisGroup/SpineOMatic/wiki/Appendix)
