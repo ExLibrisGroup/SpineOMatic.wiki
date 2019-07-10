@@ -125,3 +125,60 @@ This example of a typical flag slip uses the **!<barcode>** element, which print
 The **~<library_location>** is preceded by a blank line (due to the “~”), and that is followed by the **%<call_number>** (parsed, due to the “%”), and holdings from **#<issue_level_description>**, parsed due to the “#”). Finally, the **~=<title>** of the item is printed, again preceded by (~) a blank line, and wrapped (=) based on a 2.7” label width.
 
 When you’re ready to print the slips, select the Batch, select **Custom**, check **Print flag slips**, and then **click the Preview/Print button**. You should see pages containing 4 flag slips in landscape format. After printing, the slips must be cut along the vertical lines and placed in the items.
+### Pocket Label Sets
+SpineOMatic produces pocket labels sets in standard OCLC SLB, SL4 and SL6 formats, or in a user-defined format. The standard formats produce one parsed spine label, and one or two pocket labels, either single- or double-spaced, displaying call number, author and title. Below are the standard formats, with links to the OCLC documents that define them.
+
+SLB: One pocket label, single spaced
+SL4: Two pocket labels, single spaced
+SL6: Two pocket labels, double spaced
+
+The **user-defined** format prints one parsed spine label and one or two pocket labels containing up to four elements from the item’s XML file. You can also specify the line spacing of each element.
+
+Labels can be printed on continuous forms with a desktop printer, or stored in batches to be printed on multi-label laser printed sheets.
+**Examples**
+SLB
+SL4
+SL6
+
+The user-defined pocket label option is described in detail following the print setup section below.
+
+**Setup**
+
+In the Call Number Format panel, select the label type (**Spine** or **Custom**) that will be used to create the parsed call number that will be printed in the spine label portion of the pocket label set. In this example, SpineOMatic’s label parsing will be used.
+
+Then click the **Pocket Labels** checkbox to open the pocket label setup panel.
+
+Select “**SLB**” to request one pocket label, single spaced.
+
+To test the process, select “**Review**” mode, and scan a barcode number. A spine label will be parsed into the output box, and a pocket label of the type requested will be displayed in the pocket label box. The spine label and/or the pocket label can be edited, if necessary. _If you select a format that creates two pocket labels (such as SL4 or SL6), only one will appear in the pocket label box, but two will be printed._
+
+**Print Setup**
+
+There are a couple of additional settings required when printing pocket labels, and a few points to keep in mind when setting up for batch printing.
+
+When using a **desktop printer with continuous label stock**, the only extra settings are the “Pocket label distance from left margin,” and, if you’re printing two pocket labels, the vertical “distance between top lines” of the two labels.
+
+On the **Print Setup** panel, the Left Margin is set so that the spine label prints at the desired location.
+
+On the **Pocket Label** panel, the “_Distance from left margin_” is the offset from the left margin where the pocket label text starts, usually slightly more than 1 inch.
+
+The Top Margin is where printing begins vertically.
+
+For formats that print **two pocket labels**, this is the “_distance between top lines_.”
+
+When printing a **batch** of labels to laser printer sheets, the **Label Height** and **Label Width** refer to one **entire pocket label set**. In this example, each **SL6** two-label set has a **Width** of 4” and a **Height** of 2.75”, marked with a dashed line in the illustration below.
+
+There are 4 **Rows** and 2 **Columns** of labels;
+
+There is a 0.5” **Gap Width** between labels in each row,
+and a 0.0” **Gap Height** between labels in each column.
+
+On the **Batch print** panel, these are the settings that you would enter:
+
+Set the Top and Left Margins to begin printing in the
+Upper left corner of the first label, and set Orientation
+to Portrait. Use **Preview/Print** to verify the setup, and
+print the labels.
+
+
+
