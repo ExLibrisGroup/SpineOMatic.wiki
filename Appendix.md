@@ -25,15 +25,22 @@ For each label, SpineOMatic creates the #LABELTEXT#, and inserts those lines int
 This combined block of text is written to a file on the workstation called **labelout.txt**.
 
 SpineOMatic then shells to the batch file **ftpbat.bat**, sending IP address of the printer in parameter %1. This file starts an ftp session, using the commands in “sendlabel.txt” and the IP address in %1 to log in to the printer’s FTP server:
+
 `@echo OFF`
+
 `ftp -s:C:\spine\sendlabel.txt %1`
+
 
 The “sendlabel.txt” file contains these commands:
 
 `root`
+
 `1234`
+
 `put C:\spine\labelout.txt /execute/labelout.txt`
+
 `quit`
+
 
 where “root” is the login ID of the CAB printer’s FTP server, and 1234 is the password. The file containing the printer commands (labelout.txt) is transferred to the printer’s “execute” directory, which causes the printer to execute the JScript commands and print the label.
 
