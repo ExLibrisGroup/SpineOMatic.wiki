@@ -12,6 +12,8 @@ This setting is generally used for dedicated thermal, ink jet or dot matrix labe
 
 See the kinds of labels that are being printed.
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/printersetuppanel.png)
+
 Click “…” to view and select any printer or font installed on the workstation.
 
 Specify the positions on the label where printing will start, in inches or centimeters.
@@ -28,7 +30,7 @@ Values for margins are in inches, and decimal fractions are permitted. In the ex
 
 **SpineOMatic assumes that the Windows print drivers for the various desktop printers have been configured via the Windows Control Panel to work with spine label stock, that label dimensions have been set, and so on. Windows printer defaults and print preferences settings are not set or changed by SpineOMatic.**
 
-**Note also that if Windows print driver settings are changed while SpineOMatic is running, you must close and restart SpineOMatic for it to pick up the new driver settings.**
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/printertype.png) **Note also that if Windows print driver settings are changed while SpineOMatic is running, you must close and restart SpineOMatic for it to pick up the new driver settings.**
 
 **Printer type: Batch Print**
 
@@ -44,7 +46,7 @@ Batches are not cleared when SpineOMatic closes, so batches can be accumulated o
 
 As each barcode number is scanned it is stored in the selected batch (if **Auto Add** has been selected), or it will be sent to the selected batch when the button (“**Add to batch #3**”) is clicked. The number shown on the button always matches the batch number that has been selected in the setup panel. To print the batch of labels, click the **Preview/Print** button. A preview of the print job will appear in a separate window:
 
-The preview can be displayed in single- or multi-page views, and magnified to verify proper alignment on the page. If adjustments need to be made to the spacing, rows or columns, click the **Close** button, change the settings, and Preview/Print again. **To print**, click the printer icon in the upper left corner of the Preview window.
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/printpreview.png) The preview can be displayed in single- or multi-page views, and magnified to verify proper alignment on the page. If adjustments need to be made to the spacing, rows or columns, click the **Close** button, change the settings, and Preview/Print again. **To print**, click the printer icon in the upper left corner of the Preview window.
 
 The “**Start printing on label sheet at:**” option allows you to print to a sheet of labels that has been partially used. Specify the row and column of the first available label and batch printing will begin at that label.
 
@@ -56,7 +58,10 @@ This method of printing is described in the Appendix at the end of this report. 
 
 Printing to legacy dot-matrix tractor-feed printers can sometimes be a challenge with Windows. To provide a possible solution, SpineOMatic can send the label text to a DOS-style batch file that you create. Batch commands can access LPT and COM ports or networked printers, create and store files, run VBScript programs, or anything else that can be done at the Window CMD> prompt. Use of this option will require expertise in creating batch files. See the Appendix for complete details.
 ### Multi-label Printing
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/multilabel1.png)
 When printing multiple copies of a label to the Desktop printer, a counter shows how many labels have been sent to the print queue. You can click the “Stop Printing” button to prevent more labels from being sent to the queue. (Note that labels are sent to the queue much faster than they are physically printed.)
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/multilabel2.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/multilabel3.png)
 
 When sending multiple labels via Batch or FTP printing, there is no option to stop. But when more than 5 copies are specified a warning box pops up to confirm that you want to proceed with printing.
 ## Call Number Format Panel
@@ -329,11 +334,15 @@ _These beta-version reports are very rudimentary, and serve primarily to put dat
 
 The Reports panel allows you to run some basic activity reports for the labeling done on an individual workstation. SpineOMatic keeps an activity log in the installation directory (typically “C:\spine”) called “**activity_log.txt**,” which it uses to create the reports. It is recommended that you check “Require username” in the **Call Number Format** panel to ensure that individual users can be reflected in the detailed reports.
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/reports1.png)
+
 In the sample report above, a date range has been specified and report by shelving location has been selected. The report has been sorted by count, with the highest number displaying first. Because the “Include scanned and printed” box has been checked, any label that was actually printed, or any barcode that was scanned but not printed are included in the report. To ignore barcodes that have merely been scanned, uncheck this box. The “Station” name, Library Systems, is part of the report header.
 
 In the report below, a detailed report by Date and Time has been selected. Only labels that were actually printed (not merely scanned) are included. The report has been filtered by the word “O’Neill,” so only records containing that word are included. **(This match is case-sensitive.)**
 
 To print reports, click the “Copy to clipboard” link, open any Windows program (such as Word, etc.), paste in the text, and print.
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/reports2.png)
 
 The “**activity_log.txt**” file that contains all activity data is a tab delimited file that you can read into Excel, and create new reports, charges and graphs, etc.
 
