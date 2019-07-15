@@ -66,6 +66,9 @@ When printing multiple copies of a label to the Desktop printer, a counter shows
 When sending multiple labels via Batch or FTP printing, there is no option to stop. But when more than 5 copies are specified a warning box pops up to confirm that you want to proceed with printing.
 ## Call Number Format Panel
 This panel allows you to select the type of label to be created, and the fields in the item XML file that will used to create it.
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/callnumberpanel.png)
+
 ### Label Type: Spine
 Selecting the “Spine” option will create a book spine label. You may have SpineOMatic parse the call number, taken from the "**<call_number>**" element in the XML file, or you can select Ex Libris's parsing obtained from the "**<parsed_call_number>**" elements. You may also include **holdings information** on the label, taken from either the "**<issue_level_description>**", or from Ex Libris’ **<parsed_issue_level_description>**. Any other field from the Alma XML file can be included at the end of the spine label, such as **<copy_id>** or **<library_name>**.
 
@@ -97,9 +100,16 @@ A few parsing examples are shown below:
 ### Label type: Custom
 Two different user-defined custom labels can be created and stored in SpineOMatic. One type appears when the “Flag slips” option is checked, and another type appears when it is unchecked. Custom labels may be constructed using any elements from the XML file (along with a special element called **<current_date>** that contains the current date).
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/callnumcustom.png)
 When the **Custom** label type is selected, no parsing is performed for the call number and holdings elements, unless you explicitly use formatting characters (see below). The data elements specified in the selection box are printed as they appear in the XML file. Each element is printed on a separate line.
 
 To create this label, Print type was set to Single Label Desktop, Chars/line was set to 40, and orientation was set to Landscape.
+
+`QE351 .E35`
+`v.8:no.2(2012:Apr.)`
+`06/11/2014`
+`O’Neill`
+`Current Periodicals`
 
 **Label Formatting**
 
@@ -107,7 +117,11 @@ By default, the XML element names or raw text that you specify in the “**XML s
 
 The codes, along with a brief description, are displayed by clicking the “**these codes**” link on the Call Number Format panel. Click X to hide the codes.
 
-**!** before an element causes the item to be printed as a barcode on the label, in the font and size that you have selected for the “Barcode font.” The text of the barcode is printed below the actual barcode. For example, the custom label: Creates this printed label:
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/labelformat1.png)
+
+**!** before an element causes the item to be printed as a barcode on the label, in the font and size that you have selected for the “Barcode font.” The text of the barcode is printed below the actual barcode. For example, the custom label: 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/labelformat2.png)
+Creates this printed label:
 
 **~** (a tilde) before an element name (or a line of free text) causes a blank line to be inserted before the element is printed.
 
@@ -123,9 +137,16 @@ The codes, along with a brief description, are displayed by clicking the “**th
 
 ***** prevents a field from printing if it is blank, or if it is one of up to three user-specified values. In the example above, if the value is blank, “0” or “1”, the field will not appear on the label.
 
-**+** is used only with a **<location_name>** element. Instead of printing the verbatim text of the **<location_name>** from the XML file, the + code looks up the **<location_name>** in the Label Prefix table (described further down in this report), along with the **<library_name>** for the item. If an entry is found, the label prefix text (following the “=”) is printed. This allows you to add line breaks to a lengthy location name by using the semicolon line break character:
+**+** is used **only** with a **<location_name>** element. Instead of printing the verbatim text of the **<location_name>** from the XML file, the + code looks up the **<location_name>** in the Label Prefix table (described further down in this report), along with the **<library_name>** for the item. If an entry is found, the label prefix text (following the “=”) is printed. This allows you to add line breaks to a lengthy location name by using the semicolon line break character:
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/labelformat3.png)
 
 In this example, the **<location_name>** is “Information Desk 4 hour loan”, which is too long to fit on the labels. By adding **semicolons** to the label prefix text portion of the entry, the label text prints with line breaks:
+
+`Information`
+`Desk`
+`4 hour`
+`loan`
 
 Multiple formatting codes can be added to the beginning of a field, but using both **%** and **#** together would not produce useful results. Adding **~** and **%** before a call number element would be acceptable, since it would print a blank line followed by several lines of the parsed call number. Here is an example that uses several elements and formatting characters:
 
