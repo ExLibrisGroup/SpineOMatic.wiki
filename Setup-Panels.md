@@ -183,7 +183,7 @@ Each slip is approximately 2.7” wide and 7” long. Four slips are printed in 
 
 This example of a typical flag slip uses the **!<barcode>** element, which prints a barcode in the selected barcode font (due to the “!”). The text of the barcode is printed under the bar symbol.
 
-The **~<library_location>** is preceded by a blank line (due to the "“~”"), and that is followed by the **%<call_number>** (parsed, due to the “%”), and holdings from **#<issue_level_description>**, parsed due to the “#”). Finally, the **~=<title>** of the item is printed, again preceded by (~) a blank line, and wrapped (=) based on a 2.7” label width.
+The **~<library_location>** is preceded by a blank line (due to the "\~"), and that is followed by the **%<call_number>** (parsed, due to the “%”), and holdings from **#<issue_level_description>**, parsed due to the “#”). Finally, the **~=<title>** of the item is printed, again preceded by (~) a blank line, and wrapped (=) based on a 2.7” label width.
 
 When you’re ready to print the slips, select the Batch, select **Custom**, check **Print flag slips**, and then **click the Preview/Print button**. You should see pages containing 4 flag slips in landscape format. After printing, the slips must be cut along the vertical lines and placed in the items.
 
