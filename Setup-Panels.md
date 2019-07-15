@@ -71,7 +71,29 @@ Selecting the “Spine” option will create a book spine label. You may have Sp
 
 A few parsing examples are shown below:
 
-**QA76.73 .J38 H674 2006** **QE351 .E35 v.8:no.2(2012:Apr.)** **QD251 .R62 v. 4 pt. K**
+**QA76.73 .J38 H674 2006** 
+`QA`
+`76.73`
+`.J38`
+`H674`
+`2006`
+
+**QE351 .E35 v.8:no.2(2012:Apr.)**
+`QE`
+`351`
+`.E35`
+`v.8`
+`no.2`
+`(2012:`
+`Apr.)`
+
+**QD251 .R62 v. 4 pt. K**
+`QD`
+`251`
+`.R62`
+`v. 4`
+`pt. K`
+
 ### Label type: Custom
 Two different user-defined custom labels can be created and stored in SpineOMatic. One type appears when the “Flag slips” option is checked, and another type appears when it is unchecked. Custom labels may be constructed using any elements from the XML file (along with a special element called **<current_date>** that contains the current date).
 
