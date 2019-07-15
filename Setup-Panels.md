@@ -169,11 +169,15 @@ _Note: The Flag slips option was originally designed as a set of default values 
 
 The default “Flag slips” XML sources are:
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/customflag.png)
+
 To use the flag slips option, scan items and store them in a batch for later printing. “**SpineOMatic parsing**,” “**Custom**” and “**Print flag slips**” options must be selected in the Call Number Format panel prior to saving the items in the batch.
 
 To print the slips, you must select the batch number in which they were stored, and again select the **Custom** label type and “**Print flag slips**” options in the Call Number Format panel. **_When “Print flag slips” is checked, the printing defaults (margins, orientation, rows, columns, etc.) are changed to those required by the pre-defined flag slip format._** The “XML sources” also change to a set of values that are optimal for flag slip production. You can make changes to these settings to ensure that four slips print properly on your particular printer. These settings will be preserved when you print flag slips in the future.
 
 **_When “Print flag slips” is unchecked, the standard margin settings and XML sources are restored._**
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/customflagslip.png)
 
 Each slip is approximately 2.7” wide and 7” long. Four slips are printed in landscape mode on 8.5” by 11” paper, with vertical lines separating each slip. The slips are then cut along these lines for insertion into books.
 
@@ -182,6 +186,8 @@ This example of a typical flag slip uses the **!<barcode>** element, which print
 The **~<library_location>** is preceded by a blank line (due to the “~”), and that is followed by the **%<call_number>** (parsed, due to the “%”), and holdings from **#<issue_level_description>**, parsed due to the “#”). Finally, the **~=<title>** of the item is printed, again preceded by (~) a blank line, and wrapped (=) based on a 2.7” label width.
 
 When you’re ready to print the slips, select the Batch, select **Custom**, check **Print flag slips**, and then **click the Preview/Print button**. You should see pages containing 4 flag slips in landscape format. After printing, the slips must be cut along the vertical lines and placed in the items.
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/printflagslips.png)
 ### Pocket Label Sets
 SpineOMatic produces pocket labels sets in standard OCLC SLB, SL4 and SL6 formats, or in a user-defined format. The standard formats produce one parsed spine label, and one or two pocket labels, either single- or double-spaced, displaying call number, author and title. Below are the standard formats, with links to the OCLC documents that define them.
 
