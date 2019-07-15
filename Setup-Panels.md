@@ -150,11 +150,20 @@ In this example, the **<location_name>** is “Information Desk 4 hour loan”, 
 
 Multiple formatting codes can be added to the beginning of a field, but using both **%** and **#** together would not produce useful results. Adding **~** and **%** before a call number element would be acceptable, since it would print a blank line followed by several lines of the parsed call number. Here is an example that uses several elements and formatting characters:
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/labelbarcode.png)
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/custombarcode.png)
+
 Note that the “**Include other value**” box in the Spine label option also allows you to use these formatting characters. In the example below, the library name will be added at the bottom of the printed label, preceded by a blank line due to the tilde (**~**):
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/labelsetup1.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/samplelabel1.png)
 
 In the following example, the **<copy_id>** XML element has been added to the spine label. The **<copy_id>** value in the XML file is “**2**”, and the quoted text **copy:** has been added to that value on the spine label. The tilde (**~**) formatting character adds the blank line.
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/labelsetup2.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/samplelabel2.png)
+
 In the example below, the **<copy_id>** returned “**00000**”, but because the ***** (asterisk) formatting code included “0” as an exception, neither the zeroes nor the quoted text “**copy:** ” appears on the label.
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/labelsetup3.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/samplelabel3.png)
 ### Custom Flag Slips
 _Note: The Flag slips option was originally designed as a set of default values that printed slips for items that could not have adhesive labels attached, such as rare books or other archival materials. But you can change the delivered flag slips defaults and create any label you like. In effect, there are simply two kinds of user-defined custom labels: one that appears when the “Flag slips” option is checked, and the other that appears when it is unchecked._
 
