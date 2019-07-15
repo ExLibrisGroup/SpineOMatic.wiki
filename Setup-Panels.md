@@ -151,7 +151,7 @@ In this example, the **<location_name>** is “Information Desk 4 hour loan”, 
 Multiple formatting codes can be added to the beginning of a field, but using both **%** and **#** together would not produce useful results. Adding **~** and **%** before a call number element would be acceptable, since it would print a blank line followed by several lines of the parsed call number. Here is an example that uses several elements and formatting characters:
 
 ![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/labelbarcode.png)
-![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/custombarcode.png)
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/customerbarcode.png)
 
 Note that the “**Include other value**” box in the Spine label option also allows you to use these formatting characters. In the example below, the library name will be added at the bottom of the printed label, preceded by a blank line due to the tilde (**~**):
 
