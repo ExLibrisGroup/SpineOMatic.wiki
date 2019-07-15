@@ -19,6 +19,8 @@ When you scan a barcode number for an item that’s in Alma, an XML file is sent
 
 After you scan an item, you can view its XML file by clicking the Current XML tab:
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/currentxml.png)
+
 The **element names** are the XML tags that are associated with a value. For example, **<call_number>** is the element name that refers to call number “QA76.73.S67 K55 2001”. The **<call_number_type>** is 0, which means that this is a Library of Congress call number.
 
 There are several places in SpineOMatic where you are asked to specify “XML Sources.” You will use these element names in those instances. In this example, SpineOMatic is told to parse the **<call_number>** element, and to include holdings information from the **<issue_level_description>** element.
