@@ -198,6 +198,7 @@ SL6: Two pocket labels, double spaced
 The **user-defined** format prints one parsed spine label and one or two pocket labels containing up to four elements from the item’s XML file. You can also specify the line spacing of each element.
 
 Labels can be printed on continuous forms with a desktop printer, or stored in batches to be printed on multi-label laser printed sheets.
+
 **Examples**
 
 SLB
@@ -259,12 +260,17 @@ If the elements displayed by the standard OCLC formats do not suit your needs, y
 
 In this example, a custom label has been selected that displays library name, call number, author and title. A single pocket label has been specified. Spacing is determined by the minimum and maximum number of lines that you specify for each element.
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/udef.png)
+
 The number of pocket labels can be **1** or **2**, set by clicking the up/down counter. The number of lines of text created by each element is controlled by the “**min**” and “**max**” values. Note that for any format that prints two pocket labels, you must specify the “Distance between top lines” so that the second label begins printing at the top of the second label on the form.
 
 **Minimums:** A minimum can be zero, meaning that no element will be printed if the element value is blank. If there had been no author in the **<author>** XML field shown above, the title would have printed directly under the call number. If the minimum is larger than the actual number of lines in the element, extra blank lines would be added to equal the minimum. A minimum of 1 means that one blank line will be displayed if the XML field is empty.
 
 **Maximums:** The maximum number of lines must not be zero, and it must be greater than or equal to the minimum for that element. In the example above, no matter how many lines of text are in the title element, no more than two lines will be printed.
 ### Tweak and Test
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/tt2.png)
+
 If you use SpineOMatic parsing, you can customize the parsing behavior for several different types of call numbers, including **LC**, **LC Children’s Literature and NLM**, **Dewey**, **SuDoc** and **Other**.
 
 Each XML file retrieved from Alma has a **<call_number_type>** element. This “type” is used to determine the parsing routine that will be used to create the spine label.
@@ -289,9 +295,11 @@ Call numbers may sometimes contain odd characters that may have once had meaning
 
 Dewey decimal numbers can be formatted with the following options:
 
-Using the settings above, call number **658.9945 C245 2010/2** will be parsed as shown at the left. The class number breaks before the decimal. A line break occurs after the slash ( / ) because the slash character has been added to the “Other” break list, and the “break after character(s)” option has been selected. You can add or remove characters or phrases from this list to suit your needs.
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/dewey.png)
 
-Call number **658.994 C245 2008 v. 4 pt. 2** will be parsed as shown at the right. Note that while “Break on spaces” in the cutter has been selected, the space inside the elements “**v. 4**” and “**pt. 2**” did not break. In general, spaces cause a break when they separate elements, while they are preserved if SpineOMatic thinks they are part of a single element.
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/dewey1.png) Using the settings above, call number **658.9945 C245 2010/2** will be parsed as shown at the left. The class number breaks before the decimal. A line break occurs after the slash ( / ) because the slash character has been added to the “Other” break list, and the “break after character(s)” option has been selected. You can add or remove characters or phrases from this list to suit your needs.
+
+Call number **658.994 C245 2008 v. 4 pt. 2** will be parsed as shown at the right. ![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/dewey2.png) Note that while “Break on spaces” in the cutter has been selected, the space inside the elements “**v. 4**” and “**pt. 2**” did not break. In general, spaces cause a break when they separate elements, while they are preserved if SpineOMatic thinks they are part of a single element.
 
 **Class Number Display Options**
 
@@ -299,22 +307,31 @@ To accommodate the different ways in which libraries format Dewey spine labels, 
 
 The **Digits per Line** option lets you to print long Dewey class numbers in fixed-length groups.
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/dpl.png)
+
 In this example, the long class number 388.1446392 has been broken into 3-digit segments to improve readability on the spine label. Enter a number between 2 and 7 in the “digits per line grouping” box to group the class digits accordingly. Note that this grouping applies only to digits that follow the decimal point, and that the **Class:** _break after decimal_ option must be selected. To turn off the feature, uncheck the “digits per line grouping” checkbox.
 
 The **No break until after dec. digit** option does not break on the decimal point, but it does allow you to break the class number if the number of decimal digits exceeds a certain value.
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/nobreak.png)
 
 In example above, the “**No break**” option has been selected so that the call number will not break on the decimal point. But because the “**until after dec. digit**” option has been checked, the call number will break if there are more than (in this example) **4** decimal digits in the call number. The value entered can range from 2 through 7. Any remaining digits are printed on the next line.
 
 **SuDoc Parsing**
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sudoc.png)
+
 This example demonstrates how a SuDoc number might be parsed for labels printed in Portrait mode, where horizontal space on the label is at a premium.
 
 In the example below, the settings are more suited to labels printed in Landscape orientation. The colon break has also been changed from “after” to “before,” placing the colon at the start of the second line, rather than at the end of the first.
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sudoc2.png)
 
 An “other” box allows you to break the call number before or after arbitrary characters or strings of characters, as well as having the option to remove those characters entirely.
 
 **Other Parsing Scheme**
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/other.png)
 Other cataloging schemes unique to specific libraries and collections may be handled by the “Other” parsing routine. In this example, you have specified that an item returning a **<call_number_type>** of **4**, **7** or **8** in the XML record will use the Other parsing scheme. In the example below, a DVD collection has elements of the call number separated by spaces. Selecting the “Break on all” option for **Spaces** formats the spine label as shown below.
 
 You may break on other characters or words by placing them in the Other break list box.
@@ -324,6 +341,8 @@ The control offered by this parsing routine is limited. If you have special requ
 **Holdings Parser**
 
 The way the holdings statement in the **<issue_level_description>** field is parsed can also be changed. If you use Ex Libris’ parsed holdings field (**<parsed_issue_level_description>)**, the SpineOMatic Holdings parser will not be used **unless** the Ex Libris parsed holdings are not in the item’s XML. In that case, SpineOMatic will parse the **<issue_level_description>** field instead.
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/holdings.png)
 
 The default parsing behavior is shown above, which breaks on open parentheses if the holdings statement is too long to fit on the label. It also breaks on a colon, which is hidden on the label unless the colon occurs inside the parentheses.
 
@@ -335,7 +354,12 @@ _Note that “Test parsing” works for call numbers only. To test the holdings 
 
 To allow more flexibility in the way holdings are parsed, a tilde (~) can ensure that leading or trailing spaces are included when SpineOMatic is determining where a break occurs. For example, in the (fictitious) holdings statement “Media: DVD”, you might want Media to appear on one line and DVD to appear on the following line. This is accomplished by typing the word “Media:” in the Holdings break list, and selecting a break “after character(s):”
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/holdings2.png)
+
 SpineOMatic breaks after the word “Media:,” but the space between “Media:” and “DVD” appears in front of “DVD.” By adding a tilde (“Media:~”), the space is considered part of the word “Media “, and “DVD” appears without a leading space:
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/holdings3.png)
+
 ## Label Prefixes Panel
 The combination of **<library_name>** and **<library_location>** specify where a book is shelved. Items that are not shelved in the general stacks area may require a **Label Prefix** to appear above the spine label to indicate the collection name or shelving location.
 
