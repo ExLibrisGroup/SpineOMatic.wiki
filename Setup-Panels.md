@@ -243,13 +243,14 @@ The Top Margin is where printing begins vertically.  For formats that print **tw
 When printing a **batch** of labels to laser printer sheets, the **Label Height** and **Label Width** refer to one **entire pocket label set**. In this example, each **SL6** two-label set has a **Width** of 4” and a **Height** of 2.75”, marked with a dashed line in the illustration below.
 
 ![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl6labels.jpg)
+
 There are 4 **Rows** and 2 **Columns** of labels;
 
-There is a 0.5” **Gap Width** between labels in each row,
-and a 0.0” **Gap Height** between labels in each column.
+There is a 0.5” **Gap Width** between labels in each row, and a 0.0” **Gap Height** between labels in each column.
 
 On the **Batch print** panel, these are the settings that you would enter:
 ![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/margins.png)
+
 Set the Top and Left Margins to begin printing in the
 Upper left corner of the first label, and set Orientation
 to Portrait. Use **Preview/Print** to verify the setup, and
