@@ -199,6 +199,7 @@ The **user-defined** format prints one parsed spine label and one or two pocket 
 
 Labels can be printed on continuous forms with a desktop printer, or stored in batches to be printed on multi-label laser printed sheets.
 **Examples**
+
 SLB
 ![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/slb.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/slbex1.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/slbex2.png)
 
@@ -206,7 +207,7 @@ SL4
 ![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl4.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl4ex1.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl4ex2.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl4ex3.png)
 
 SL6
-![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl6.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl64ex1.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl6ex2.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl6ex3.png)
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl6.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl6ex1.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl6ex2.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl6ex3.png)
 
 The user-defined pocket label option is described in detail following the print setup section below.
 
