@@ -238,11 +238,11 @@ On the **Pocket Label** panel, the “_Distance from left margin_” is the offs
 
 The Top Margin is where printing begins vertically.  For formats that print **two pocket labels**, this is the “_distance between top lines_.”
 
-![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/printlabels.png)
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/printlabels.jpg)
 
 When printing a **batch** of labels to laser printer sheets, the **Label Height** and **Label Width** refer to one **entire pocket label set**. In this example, each **SL6** two-label set has a **Width** of 4” and a **Height** of 2.75”, marked with a dashed line in the illustration below.
 
-![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl6labels.png)
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl6labels.jpg)
 There are 4 **Rows** and 2 **Columns** of labels;
 
 There is a 0.5” **Gap Width** between labels in each row,
