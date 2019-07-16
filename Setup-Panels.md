@@ -200,8 +200,13 @@ The **user-defined** format prints one parsed spine label and one or two pocket 
 Labels can be printed on continuous forms with a desktop printer, or stored in batches to be printed on multi-label laser printed sheets.
 **Examples**
 SLB
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/slb.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/slbex1.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/slbex2.png)
+
 SL4
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl4.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl4ex1.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl4ex2.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl4ex3.png)
+
 SL6
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl6.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl64ex1.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl6ex2.png)![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/sl6ex3.png)
 
 The user-defined pocket label option is described in detail following the print setup section below.
 
@@ -209,7 +214,11 @@ The user-defined pocket label option is described in detail following the print 
 
 In the Call Number Format panel, select the label type (**Spine** or **Custom**) that will be used to create the parsed call number that will be printed in the spine label portion of the pocket label set. In this example, SpineOMatic’s label parsing will be used.
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/pocket1.png)
+
 Then click the **Pocket Labels** checkbox to open the pocket label setup panel.
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/pocket2.png)
 
 Select “**SLB**” to request one pocket label, single spaced.
 
