@@ -367,6 +367,8 @@ The **Label Prefix table** allows SpineOMatic to tell when an item in Alma requi
 
 A master table may be kept on your server to ensure that all workstations are using the same table. This is useful when changes need to be made, and all workstations need to obtain an up-to-date copy of the file. If you choose to do so, you can provide a URL to your own directory (such as "http://myserver.xxx.edu/somefolder") in the “**Use system file, URL:**” box below. When SpineOMatic starts, the server is contacted and the "**aboveLabel.txt**" file in that directory is downloaded to the workstation. You can also download the file at any time by clicking the “Download” button.
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/labelprefixespanel.png)
+
 Alternatively, you can use a **local file** that is kept and maintained on each PC that performs labeling. The local file is named “**myLabelText.txt**”. When you select the **Use local file** option an editor appears that allows you to add, change and delete entries into your local table. When creating an entry, the library name must be followed by a plus sign (+). The library location name must follow. _(The text found in the **<library_name>** and **<library_location>** elements must be spelled exactly as they appear in the Alma XML file.)_ The location must be followed by an equal sign (=), and then the label text that is to appear above the spine label follows. A **semicolon** in the label text will produce a line break in the label.
 
 For example, if a book was in the **O’Neill** library and shelved in
@@ -377,6 +379,14 @@ If this entry was in the **Label Prefix** table:
 **O’Neill+System’s Office Reference=SYS.;REF.**
 
 the shelf label created would appear like this:
+
+`SYS.`
+`REF.`
+`QA`
+`76.73`
+`.S67`
+`K55`
+`2001`
 
 Note that the semicolon in **SYS;REF** produced a line break in the label.
 ### Creating the Label Prefix Table
@@ -396,6 +406,8 @@ Instead of distributing the file to all users individually, once you have create
 ## Current XML Panel
 The Current XML panel displays the Alma item XML file that was last downloaded. This is useful for debugging, or in determining which data elements are available for use in SpineOMatic.
 
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/currentxml3.png)
+
 This panel also displays SpineOMatic’s settings. Immediately after startup, or whenever the Settings: “**Load**” button is clicked, the XML display changes to show the settings file. If a barcode number is retrieved from Alma, the display changes to the Alma item XML record.
 
 The panel above shows the current XML of an item retrieved from Alma using call number **39031028212702**. A spine label has been created, and the label prefix “SYS.;REF.” has been added to the label.
@@ -405,6 +417,8 @@ The XML text visible in the panel can be copied to the Windows clipboard by clic
 To get the XML label file, a barcode number must be sent to Alma via the _Ex Libris Label Printing Web Service_. SpineOMatic provides two ways to contact this service: with a **Java desktop** application that is loaded and run on the individual workstation, or a **java servlet** installed on a server that all workstations can use. _Only the desktop application is included with SpineOMatic. Those wishing to use the java servlet method can contact me directly for the code._
 
 In the **Alma Access** panel, make sure the "**Use Desktop Java App**" option is selected. You must also fill in the **User Name** and **Password** of an account that is authorized in Alma to retrieve items from the Label Printing Web Service. You must create this account, if one does not already exist, and assign it the roles of “API Label Printing Read” and “API Resource Management Read.” Ex Libris provides the **Alma URL** and your **Institution Code**.
+
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/almaaccess.png)
 
 These credentials will be used to contact the Ex Libris server and return an Alma item XML file for the requested barcode number. The XML file will be dropped into SpineOMatic’s installation folder, but it will be deleted immediately after it arrives.
 
