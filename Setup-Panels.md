@@ -367,7 +367,7 @@ The **Label Prefix table** allows SpineOMatic to tell when an item in Alma requi
 
 A master table may be kept on your server to ensure that all workstations are using the same table. This is useful when changes need to be made, and all workstations need to obtain an up-to-date copy of the file. If you choose to do so, you can provide a URL to your own directory (such as "http://myserver.xxx.edu/somefolder") in the “**Use system file, URL:**” box below. When SpineOMatic starts, the server is contacted and the "**aboveLabel.txt**" file in that directory is downloaded to the workstation. You can also download the file at any time by clicking the “Download” button.
 
-![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/labelprefixespanel.png)
+![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/labelprefixpanel.png)
 
 Alternatively, you can use a **local file** that is kept and maintained on each PC that performs labeling. The local file is named “**myLabelText.txt**”. When you select the **Use local file** option an editor appears that allows you to add, change and delete entries into your local table. When creating an entry, the library name must be followed by a plus sign (+). The library location name must follow. _(The text found in the **<library_name>** and **<library_location>** elements must be spelled exactly as they appear in the Alma XML file.)_ The location must be followed by an equal sign (=), and then the label text that is to appear above the spine label follows. A **semicolon** in the label text will produce a line break in the label.
 
