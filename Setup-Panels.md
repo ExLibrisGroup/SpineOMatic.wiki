@@ -416,9 +416,9 @@ The panel above shows the current XML of an item retrieved from Alma using call 
 ### Copy to Clipboard
 The XML text visible in the panel can be copied to the Windows clipboard by clicking the “Copy XML to clipboard” link. After copying, you can go to any Windows text processing or E-Mail program and paste in the XML text by right-clicking and selecting “paste.” If you click the “Include settings” box, the text in the “settings.som” file will be appended to the XML text during the copy. These functions are handy for troubleshooting SpineOMatic problems that may be related to the incoming XML data or to settings issues.
 ## Alma Access Panel
-To get the XML label file, a barcode number must be sent to Alma via the _Ex Libris Label Printing Web Service_. SpineOMatic provides two ways to contact this service: with a **Java desktop** application that is loaded and run on the individual workstation, or a **java servlet** installed on a server that all workstations can use. _Only the desktop application is included with SpineOMatic. Those wishing to use the java servlet method can contact me directly for the code._
+To get the XML label file, a barcode number must be sent to Alma via the _Ex Libris Label Printing Web Service_. This is done via a RESTful web service call.
 
-In the **Alma Access** panel, make sure the "**Use Desktop Java App**" option is selected. You must also fill in the **User Name** and **Password** of an account that is authorized in Alma to retrieve items from the Label Printing Web Service. You must create this account, if one does not already exist, and assign it the roles of “API Label Printing Read” and “API Resource Management Read.” Ex Libris provides the **Alma URL** and your **Institution Code**.
+In the **Alma Access** panel, you must fill in the url to your Alma installation in the "ALMA URL" field.  The "Method" field does not need to updated.  The "API Key" must be filled in as well.  You must get a unique API key from the [Ex Libris Developer Network](https://developers.exlibrisgroup.com/manage/keys/), and insert that key into the “API Key” area. 
 
 ![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/almaaccess.png)
 
