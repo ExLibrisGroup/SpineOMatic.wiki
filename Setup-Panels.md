@@ -426,17 +426,17 @@ These credentials will be used to contact the Ex Libris server and return an Alm
 
 When you update SpineOMatic to a new version, any updates to the Java apps will be downloaded automatically.
 ### Diagnosing Authentication or Connection Problems
-Java must be installed on each workstation, and SpineOMatic must be able to access it in order to retrieve the Alma files. Click the “Check for Java” button to ensure that Java is working on your computer.
+If you "ALMA URL" or "API Key" are incorrect, you may get one of the following errors:
+`***** ERROR ***** `
+`Can't retrieve XML file.`
 
-You should see a message confirming that Java is working, along with the java version that is currently installed on your computer.
+`Error message: The remote server returned an error: (400) Bad Request.`
 
-If SpineOMatic cannot find or access java, a message will appear indicating that there is a problem.
-### Web Credential Problems
-If the Web Service Credentials are not correct, no XML file will be returned from Alma, but the **Current XML** panel will display a detailed error message. SpineOMatic will also display some identifiable errors in the Output Box. These include:
+`***** ERROR ***** `
+`Can't retrieve XML file.`
 
-“**Can't connect to Alma -- Java: credentials unauthorized**.” This means that the User Name, Password, or Institution Code are incorrect. Correct the settings, and click “**Save**” to save the credentials.
+`Error message: The remote server returned an error: (404) Not Found.`
 
-“**Can't connect to Alma -- Java: Check Alma URL.**” This means that the Ex Libris Alma URL is incorrect, or network access is not available. Correct the URL, if necessary, and click “Save” to save the URL
 ## Reports Panel
 _These beta-version reports are very rudimentary, and serve primarily to put data collection functionality in place that will be expanded in a production release._
 
