@@ -1,5 +1,5 @@
 ## Using RESTful Access
-The preferred method for getting labeling XML files from Alma is with a REST (REpresentational State Transfer) API call. Java is not required, which simplifies SpineOMatic’s installation and operation. It does require that you get a unique API key from the [Ex Libris Developer Network](https://developers.exlibrisgroup.com/manage/keys/), and insert that key into the “API Key” area in SpineOMatic’s “Alma Access” panel. You will also need to insert the Alma URL for your Alma installation. 
+You retrieve labeling XML files from Alma with a REST (REpresentational State Transfer) API call. Java is not required, which simplifies SpineOMatic’s installation and operation. It does require that you get a unique API key from the [Ex Libris Developer Network](https://developers.exlibrisgroup.com/manage/keys/), and insert that key into the “API Key” area in SpineOMatic’s “Alma Access” panel. You will also need to insert the Alma URL for your Alma installation. 
 
 ![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/restful.png)
 
