@@ -427,6 +427,7 @@ These credentials will be used to contact the Ex Libris server and return an Alm
 When you update SpineOMatic to a new version, any updates to the Java apps will be downloaded automatically.
 ### Diagnosing Authentication or Connection Problems
 If you "ALMA URL" or "API Key" are incorrect, you may get one of the following errors:
+
 `***** ERROR ***** `
 `Can't retrieve XML file.`
 
