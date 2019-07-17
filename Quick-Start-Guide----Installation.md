@@ -7,7 +7,7 @@ NOTE: Because the RESTful XML files have a different layout than the SOAP files,
 ## Installing SpineOMatic
 ![](https://github.com/ExLibrisGroup/SpineOMatic/blob/master/images/icon.png)Go to the download link provided ([currently here](https://github.com/ExLibrisGroup/SpineOMatic/releases)). Installation consists of downloading the SpineOMatic application ("**SpineLabeler.exe**") and placing it into an empty folder on the workstation. Creating a folder named "**C:\Spine**" is recommended, but any folder will do as long as the folder has no security policy restrictions that would prevent SpineOMatic from reading, writing and deleting files, as well as running the necessary Java programs. Right-click the “SpineLabeler.exe” file name and click “create shortcut.” Drag the shortcut to the desktop, and name it “SpineOMatic”. **Note: Don’t change the name of the “SpineLabeler.exe” file. If you do, the “Check for Updates” feature will not work properly.**
 ## Connecting to Alma
-SpineOMatic sends a barcode number to Alma via the “Ex Libris Label Printing Web Service,” and gets back an XML file containing information about the item that can be used to construct a label. It contacts Alma either by using a Java App on the PC, or by calling a Java servlet on a server. The Java App method is the one most people will use, and is the one described here.
+SpineOMatic sends a barcode number to Alma via the “Ex Libris Label Printing Web Service,” and gets back an XML file containing information about the item that can be used to construct a label. It contacts Alma using a RESTful web service.
 ## Settings
 SpineOMatic is highly customizable, and comes with many default settings that you can change to suit your needs. To get started, you will need to **select the label printer** you'll be using, as well as a **printer font**. You'll also need to store your **Alma credentials** to give SpineOMatic permission to get the Alma label files. This need only be done once.
 All settings are made in the **Setup Panels**. These panels are visible when you start SpineOMatic for the first time, but you can open and close them as needed by clicking the **blue arrowhead** in the upper right of the user interface, or by pressing **CTRL a**.
@@ -19,11 +19,6 @@ All settings are made in the **Setup Panels**. These panels are visible when you
 * Select a Text Font by clicking the font dialog selection button (…), and selecting a font from the list that will appear.
 _The Barcode font is optional, and is required only if you create custom labels that include barcodes._
 ## In the Alma Access panel:
-### To use the deprecated “SOAP” method: 
-Make sure the **Use Desktop Java App** option is selected.
-Enter your Ex Libris-provided **Alma URL** (starting with **http**) and your **Institution Code**.
-You must also create an account in Alma (if you haven’t already) with a **User Name** and **Password** that can access the **Alma Web Service**. Assign the roles “_API Label Printing Read_” and “_API Resource Management Read_” to this account.
-Click the "Check" button to verify that SpineOMatic can access Java. If there is a problem with Java access, check with your local computer support personnel to ensure that Java is properly installed, and that all folders on your computer can access it.
 ### To use the recommended RESTful method:
 Select “Use RESTful API,” and enter the Alma URL and your API key.
 
