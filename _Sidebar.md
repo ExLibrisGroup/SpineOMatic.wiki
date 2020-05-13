@@ -1,4 +1,4 @@
-[SpineOMatic V 7.0](https://github.com/ExLibrisGroup/SpineOMatic/wiki)
+[SpineOMatic V 8.0](https://github.com/ExLibrisGroup/SpineOMatic/wiki)
 
 [Quick Start Guide -- Installation](https://github.com/ExLibrisGroup/SpineOMatic/wiki/Quick-Start-Guide----Installation)
 
