@@ -113,7 +113,7 @@ To create this label, Print type was set to Single Label Desktop, Chars/line was
 
 **Label Formatting**
 
-By default, the XML element names or raw text that you specify in the “**XML sources**” box and the “**Include other value**” box (in the Spine option) are printed as they are in the XML record. SpineOMatic lets you control how these XML elements display. Each of the element names can be preceded by special characters that control how the elements are printed. These characters are: **!, ~, =, %, #, ^, *, +** and a string of characters between double quotes: “**….**”.
+By default, the XML element names or raw text that you specify in the “**XML sources**” box and the “**Include other value**” box (in the Spine option) are printed as they are in the XML record. SpineOMatic lets you control how these XML elements display. Each of the element names can be preceded by special characters that control how the elements are printed. These characters are: **!, ~, =, %, #, ^, *, +** and a string of characters between double quotes: “**….**”.  The element names may also be preceded by a number, 1 through 9, indicating how many characters from the field should be included in the label.
 
 The codes, along with a brief description, are displayed by clicking the “**these codes**” link on the Call Number Format panel. Click X to hide the codes.
 
@@ -135,7 +135,7 @@ Creates this printed label:
 
 **“…” (quoted text)** prepends the text between the quotation marks to the element. The quotation marks do not appear in the printed text. If there is an extra or a missing quote, an error message will warn of unbalanced quotation marks.
 
-***** prevents a field from printing if it is blank, or if it is one of up to three user-specified values. In the example above, if the value is blank, “0” or “1”, the field will not appear on the label.
+**\*** prevents a field from printing if it is blank, if it is missing in the XML response, or if it is one of up to three user-specified values. In the example above, if the value is blank, “0” or “1”, the field will not appear on the label.
 
 **+** is used **only** with a **<location_name>** element. Instead of printing the verbatim text of the **<location_name>** from the XML file, the + code looks up the **<location_name>** in the Label Prefix table (described further down in this report), along with the **<library_name>** for the item. If an entry is found, the label prefix text (following the “=”) is printed. This allows you to add line breaks to a lengthy location name by using the semicolon line break character:
 
