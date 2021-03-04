@@ -113,7 +113,7 @@ To create this label, Print type was set to Single Label Desktop, Chars/line was
 
 **Label Formatting**
 
-By default, the XML element names or raw text that you specify in the “**XML sources**” box and the “**Include other value**” box (in the Spine option) are printed as they are in the XML record. SpineOMatic lets you control how these XML elements display. Each of the element names can be preceded by special characters that control how the elements are printed. These characters are: **!, ~, =, %, #, ^, *, +** and a string of characters between double quotes: “**….**”.  The element names may also be preceded by a number, 1 through 9, indicating how many characters from the field should be included in the label.
+By default, the XML element names or raw text that you specify in the “**XML sources**” box and the “**Include other value**” box (in the Spine option) are printed as they are in the XML record. SpineOMatic lets you control how these XML elements display. Each of the element names can be preceded by special characters that control how the elements are printed. These characters are: **!, ~, =, %, #, ^, *, +** and a string of characters between double quotes: “**….**”.  The element names may also be preceded by a number indicating how many characters from the field should be included in the label.
 
 The codes, along with a brief description, are displayed by clicking the “**these codes**” link on the Call Number Format panel. Click X to hide the codes.
 
